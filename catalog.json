@@ -30,7 +30,7 @@
       "kind": "mod",
       "name": "Hello",
       "author": "Kothar",
-      "description": "An example community mod: a tab counting the messages in each space, a greeting command, and a tool.",
+      "description": "An example community extension: a tab counting the messages in each space, a greeting command, and a tool.",
       "repo": "billwang7599/kothar-sample-mod"
     },
     {
