@@ -18,6 +18,14 @@
       "repo": "billwang7599/kothar-themes"
     },
     {
+      "id": "git",
+      "kind": "mod",
+      "name": "Git",
+      "author": "Kothar",
+      "description": "A Git tab for spaces with git folders: each checkout's branch, changes and pull request, reviewed like a pull request, and the repo's branches as stacks.",
+      "repo": "billwang7599/kothar-git"
+    },
+    {
       "id": "gruvbox",
       "kind": "theme",
       "name": "Gruvbox",
@@ -48,6 +56,14 @@
       "author": "Kothar",
       "description": "The Nord palette by Arctic Ice Studio.",
       "repo": "billwang7599/kothar-themes"
+    },
+    {
+      "id": "notes",
+      "kind": "mod",
+      "name": "Notes",
+      "author": "Kothar",
+      "description": "Markdown notes, each shared with every space, some or none, in a popup over the chat with search, pins, tags and [[links]]. Agents use them only through tools.",
+      "repo": "billwang7599/kothar-notes"
     },
     {
       "id": "rose-pine",
