@@ -2,12 +2,52 @@
   "version": 2,
   "entries": [
     {
+      "id": "account-rotation",
+      "kind": "mod",
+      "name": "Account switching",
+      "author": "Kothar",
+      "description": "At a usage limit, a turn carries on on the engine’s next saved account, then on the next model in the chat’s list that runs on another engine. Off by default.",
+      "repo": "billwang7599/kothar-account-rotation"
+    },
+    {
+      "id": "artifacts",
+      "kind": "mod",
+      "name": "Artifacts",
+      "author": "Kothar",
+      "description": "What agents make for you to look at, use or keep: pages, small apps, React components, SVGs, diagrams and documents, kept per space with every version and run in a sandbox.",
+      "repo": "billwang7599/kothar-artifacts"
+    },
+    {
+      "id": "bookmarks",
+      "kind": "mod",
+      "name": "Bookmarks",
+      "author": "Kothar",
+      "description": "Bookmark any message to jump back to it later. Bookmarks are only for you: agents never see them.",
+      "repo": "billwang7599/kothar-bookmarks"
+    },
+    {
+      "id": "browser",
+      "kind": "mod",
+      "name": "Browser",
+      "author": "Kothar",
+      "description": "Agents browse in your own Chrome, with your logins, through the Kothar Chrome extension: a tab group per space, and you sign in yourself when a site asks.",
+      "repo": "billwang7599/kothar-browser"
+    },
+    {
       "id": "catppuccin",
       "kind": "theme",
       "name": "Catppuccin",
       "author": "Kothar",
       "description": "The Catppuccin palette, in its Mocha and Latte flavors.",
       "repo": "billwang7599/kothar-themes"
+    },
+    {
+      "id": "deep-research",
+      "kind": "mod",
+      "name": "Research",
+      "author": "Kothar",
+      "description": "Long, multi-source research that ends in a cited report. Subagents search and read the web; every claim in the report is backed by a quote found on its page.",
+      "repo": "billwang7599/kothar-deep-research"
     },
     {
       "id": "everforest",
@@ -42,6 +82,22 @@
       "repo": "billwang7599/kothar-sample-mod"
     },
     {
+      "id": "home",
+      "kind": "mod",
+      "name": "Home",
+      "author": "Kothar",
+      "description": "The main chat beside your spaces: your assistant for general questions and personal tasks. It can list, read and message every space, and make new ones.",
+      "repo": "billwang7599/kothar-home"
+    },
+    {
+      "id": "inspector",
+      "kind": "mod",
+      "name": "Inspector",
+      "author": "Kothar",
+      "description": "Shows what Kothar sends the engine each turn, folded under your message, and lists what Kothar and extensions did on their own: model calls, permission answers, retries and more.",
+      "repo": "billwang7599/kothar-inspector"
+    },
+    {
       "id": "kanagawa",
       "kind": "theme",
       "name": "Kanagawa",
@@ -66,12 +122,28 @@
       "repo": "billwang7599/kothar-notes"
     },
     {
+      "id": "podcast",
+      "kind": "mod",
+      "name": "Podcast",
+      "author": "Kothar",
+      "description": "Turns a research report into a short podcast of two hosts talking it through, made on this computer: your engine writes the script and a voice on your Mac reads it.",
+      "repo": "billwang7599/kothar-podcast"
+    },
+    {
       "id": "rose-pine",
       "kind": "theme",
       "name": "Rosé Pine",
       "author": "Kothar",
       "description": "The Rosé Pine palette, in its Main and Dawn variants.",
       "repo": "billwang7599/kothar-themes"
+    },
+    {
+      "id": "second-opinion",
+      "kind": "mod",
+      "name": "Second opinion",
+      "author": "Kothar",
+      "description": "A reviewer on a different engine checks a finished change or answer and reports back, like any subagent.",
+      "repo": "billwang7599/kothar-second-opinion"
     },
     {
       "id": "solarized",
