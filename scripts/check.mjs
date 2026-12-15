@@ -11,8 +11,8 @@ const REPO = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\/[A-Za-z0-9._-]{1,100}$/
 const VERSION = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/
 const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/
 const TOKENS = ['bg', 'panel', 'raised', 'hover', 'border', 'text', 'muted', 'faint', 'accent', 'on-accent', 'green', 'amber', 'red']
-// What a mod may say it uses. Kept in step with MOD_USES in Kothar's packages/core/src/shared.ts.
-const USES = ['tools', 'mcpServers', 'instructions', 'permissions', 'transforms', 'events', 'panels', 'commands', 'settings', 'chats', 'setup', 'readChats', 'sendMessages', 'accounts', 'run']
+// What a mod may say it uses. Kept in step with EXTENSION_USES in Kothar's packages/core/src/shared.ts.
+const USES = ['run', 'network', 'files', 'setup', 'mcpServers', 'permissions', 'sendMessages', 'accounts', 'models', 'memory', 'readChats', 'transforms', 'instructions', 'tools', 'events', 'chats', 'panels', 'commands', 'settings']
 const MOD_API = 1
 const MAX_THEME_BYTES = 64 * 1024
 const MAX_MANIFEST_BYTES = 64 * 1024
