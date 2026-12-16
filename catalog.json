@@ -82,14 +82,6 @@
       "repo": "billwang7599/kothar-sample-mod"
     },
     {
-      "id": "home",
-      "kind": "mod",
-      "name": "Home",
-      "author": "Kothar",
-      "description": "The main chat beside your spaces: your assistant for general questions and personal tasks. It can list, read and message every space, and make new ones.",
-      "repo": "billwang7599/kothar-home"
-    },
-    {
       "id": "inspector",
       "kind": "mod",
       "name": "Inspector",
