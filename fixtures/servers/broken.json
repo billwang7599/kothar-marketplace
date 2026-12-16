@@ -1,0 +1,9 @@
+{
+  "id": "sample-broken",
+  "name": "Sample Broken",
+  "version": "1.0.0",
+  "author": "Sample",
+  "description": "A command server can't use browser sign-in, so this file is refused.",
+  "server": { "command": "npx -y sample-broken-mcp" },
+  "signIn": { "kind": "oauth" }
+}

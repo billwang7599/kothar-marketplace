@@ -1,0 +1,9 @@
+{
+  "id": "github-community",
+  "name": "GitHub (community)",
+  "version": "1.0.0",
+  "author": "Sample",
+  "description": "The same address as the GitHub server that comes with Kothar. It passes here; Kothar shows it once, as Included.",
+  "server": { "url": "https://api.githubcopilot.com/mcp/" },
+  "signIn": { "kind": "oauth" }
+}

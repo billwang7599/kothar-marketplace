@@ -30,7 +30,7 @@ release the author publishes reaches users as an **Update** on the Marketplace p
 | Field | Rule |
 |---|---|
 | `id` | Lowercase letters, digits and dashes, unique in the catalog. Must match the id in the release. |
-| `kind` | `theme`, or `mod` for an extension. The value stays `mod` from when Kothar called extensions mods. |
+| `kind` | `theme`, `mod` for an extension, or `tool` for an MCP server. The value stays `mod` from when Kothar called extensions mods. |
 | `name` | Up to 40 characters. |
 | `author` | Up to 60 characters. |
 | `description` | One line, up to 200 characters. |
@@ -42,6 +42,10 @@ release the author publishes reaches users as an **Update** on the Marketplace p
 [kothar-themes](https://github.com/billwang7599/kothar-themes) does. Its README is the theme template and lists the
 format. A theme can only change colours: Kothar refuses any file with fields it doesn't know or a colour that isn't
 hex.
+
+**An MCP server (`tool`):** one asset, `server.json`: the server's name, what it runs or its address, and how you
+sign in. No code. See [Sharing an MCP server](https://github.com/billwang7599/kothar/blob/main/extension-documentation/servers.md) for the format, and
+[Submit an MCP server](#submit-an-mcp-server) below.
 
 **An extension:** two assets, `manifest.json` and `main.mjs`. One extension per repo. Start from the template
 [kothar-sample-mod](https://github.com/billwang7599/kothar-sample-mod), which builds and releases both for you.
@@ -101,10 +105,43 @@ hex.
 To ship an update, publish a new release with a higher `version`. You don't need a PR here. To rename or remove an
 entry, open a PR.
 
+## Submit an MCP server
+
+An MCP server doesn't need a whole extension. A **server-only entry** is one short file with no code. Kothar lists it
+in the Marketplace's **MCP servers** category, beside the servers that come with Kothar.
+
+1. Write `server.json`. In Kothar, **Share…** in a server's **⋯** menu makes one from a server you added yourself, and
+   leaves out your keys. Or write it by hand, following [Sharing an MCP server](https://github.com/billwang7599/kothar/blob/main/extension-documentation/servers.md):
+
+   ```json
+   {
+     "id": "weather-now",
+     "name": "Weather Now",
+     "version": "1.0.0",
+     "author": "ada",
+     "description": "Current weather and forecasts for any city.",
+     "server": { "command": "npx", "args": ["-y", "weather-now-mcp"] },
+     "signIn": { "kind": "apiKey", "label": "API key", "env": "WEATHER_API_KEY" }
+   }
+   ```
+
+2. Publish a release in a public repo of yours (the server's own repo is fine) with `server.json` as an asset.
+3. Open a PR here that adds one entry to `catalog.json`, with `"kind": "tool"` and the same `id` as your file. Keep
+   entries sorted by `name`.
+4. The **Check** workflow checks your `server.json` with the same rules as Kothar and says what's wrong if it isn't
+   valid.
+5. A maintainer reviews what the command runs or where the address goes, and that the sign-in is right.
+
+To update it, publish a new release with a higher `version`. If your server is the same as one that comes with Kothar,
+it still passes; Kothar shows it once, as its own, marked **Included**.
+
 ## What review does and doesn't promise
 
 - **Themes** are data. Kothar checks every theme file itself, so a theme can never do more than change colours,
   however many updates it ships.
+- **MCP servers** are a command that runs on your computer, or an address on the internet. Review covers what the
+  first release's `server.json` runs or points at. Kothar checks every `server.json` itself, and never puts a key in
+  one: you type your own when you add the server.
 - **Extensions are code** and run with your permissions, like Obsidian's plugins. Kothar enforces `uses` for everything
   an extension does through the extension API, but it can't sandbox the extension: an extension could still read files
   or reach the network with Node's own APIs. Review covers the first release only. Kothar never updates an extension by
@@ -121,6 +158,10 @@ it.
 ```sh
 node scripts/check.mjs            # everything, including each repo's latest release
 node scripts/check.mjs --offline  # the catalog's shape only
+node --test scripts/*.test.mjs    # the check's own tests, with the sample server files in fixtures/servers/
 ```
+
+`scripts/server-file.mjs` mirrors Kothar's own `server.json` check (`packages/core/src/server-file.ts`); change them
+together.
 
 `GITHUB_TOKEN` lifts GitHub's limit of 60 requests an hour.
