@@ -1,0 +1,9 @@
+{
+  "id": "sample-time",
+  "name": "Sample Time",
+  "version": "1.0.0",
+  "author": "Sample",
+  "description": "A sample server that runs on your Mac and needs no sign-in.",
+  "server": { "command": "npx", "args": ["-y", "sample-time-mcp"], "env": { "TZ_DEFAULT": "UTC" } },
+  "signIn": { "kind": "none" }
+}
