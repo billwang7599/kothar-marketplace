@@ -26,14 +26,6 @@
       "repo": "billwang7599/kothar-bookmarks"
     },
     {
-      "id": "browser",
-      "kind": "mod",
-      "name": "Browser",
-      "author": "Kothar",
-      "description": "Agents browse in your own Chrome, with your logins, through the Kothar Chrome extension: a tab group per space, and you sign in yourself when a site asks.",
-      "repo": "billwang7599/kothar-browser"
-    },
-    {
       "id": "catppuccin",
       "kind": "theme",
       "name": "Catppuccin",
