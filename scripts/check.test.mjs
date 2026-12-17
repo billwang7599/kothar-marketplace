@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, test } from 'node:test'
-import { checkCatalog, checkEntry } from './check.mjs'
+import { checkCatalog, checkEntry, checkManifest } from './check.mjs'
 import { checkServerFile } from './server-file.mjs'
 
 const fixture = (name) => readFileSync(new URL(`../fixtures/servers/${name}.json`, import.meta.url), 'utf8')
@@ -169,5 +169,18 @@ describe('catalog entry', () => {
 
   test('other kinds are still refused', () => {
     assert.throws(() => checkEntry(entry('s', 'skill', 'a/b'), 0), /kind must be "theme", "mod" or "tool"/)
+  })
+})
+
+describe('manifest uses', () => {
+  const manifest = (uses) => ({ id: 'sample-mod', name: 'Sample', version: '1.0.0', author: 'Sample', description: 'A mod.', api: 1, uses })
+
+  test('accepts chatFiles, files kept with each chat (Kothar 0.5.1)', () => {
+    assert.doesNotThrow(() => checkManifest(manifest(['chatFiles', 'tools']), 'sample-mod'))
+  })
+
+  test('still accepts memory, and refuses a use Kothar does not know', () => {
+    assert.doesNotThrow(() => checkManifest(manifest(['memory']), 'sample-mod'))
+    assert.throws(() => checkManifest(manifest(['chatfiles']), 'sample-mod'), /uses "chatfiles"/)
   })
 })

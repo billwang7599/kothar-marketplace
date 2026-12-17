@@ -88,7 +88,8 @@ sign in. No code. See [Sharing an MCP server](https://github.com/billwang7599/ko
   | `network` | Reaches the internet | Node's own network modules (`node:http`, `node:net`…) and `fetch` |
   | `files` | Reads or writes your files | `node:fs` outside `host.storage`, and `host.home` |
   | `models` | Makes model calls on your accounts | `host.complete` |
-  | `memory` | Decides what agents remember of each chat | `memory`, `host.chatStorage`, `host.everyChatStorage`, `host.globalInstructions` |
+  | `memory` | Decides what agents remember of each chat | `memory`, `host.globalInstructions` (and, for extensions written before `chatFiles`, `host.chatStorage` and `host.everyChatStorage`) |
+| `chatFiles` | Keeps files with each chat | `host.chatStorage`, `host.everyChatStorage` (Kothar 0.5.1 and later) |
 
   `host.note`, `host.storage` and `host.refresh` need nothing listed.
 
