@@ -93,6 +93,12 @@ sign in. No code. See [Sharing an MCP server](https://github.com/billwang7599/ko
 
   `host.note`, `host.storage` and `host.refresh` need nothing listed.
 
+- `background` (optional): `true` for an extension that must keep running while it's on, such as a watcher or poller.
+  Kothar otherwise stops an extension a minute after its last use and starts it again when it's needed. Kothar shows
+  it as a **Runs in background** tag beside the `uses` before anyone installs or turns on the extension. Leave it out
+  unless the extension has work to do with nothing on screen. Kothar versions before the one that reads it refuse a
+  manifest that sets it, so an extension that does needs a recent Kothar.
+
 <a id="submit-a-theme-or-mod"></a>
 
 ## Submit a theme or extension

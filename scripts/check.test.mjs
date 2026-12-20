@@ -184,3 +184,17 @@ describe('manifest uses', () => {
     assert.throws(() => checkManifest(manifest(['chatfiles']), 'sample-mod'), /uses "chatfiles"/)
   })
 })
+
+describe('manifest background', () => {
+  const manifest = (more) => ({ id: 'sample-mod', name: 'Sample', version: '1.0.0', author: 'Sample', description: 'A mod.', api: 1, uses: ['commands'], ...more })
+
+  test('may say it keeps running in the background', () => {
+    assert.doesNotThrow(() => checkManifest(manifest({ background: true }), 'sample-mod'))
+    assert.doesNotThrow(() => checkManifest(manifest({ background: false }), 'sample-mod'))
+    assert.doesNotThrow(() => checkManifest(manifest({}), 'sample-mod'))
+  })
+
+  test('refuses a background that is not true or false', () => {
+    assert.throws(() => checkManifest(manifest({ background: 'yes' }), 'sample-mod'), /background must be true or false/)
+  })
+})

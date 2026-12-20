@@ -72,13 +72,15 @@ export function checkTheme(theme, id) {
 }
 
 export function checkManifest(manifest, id) {
-  onlyKeys(manifest, 'manifest.json', ['id', 'name', 'version', 'author', 'description', 'api', 'uses'])
+  onlyKeys(manifest, 'manifest.json', ['id', 'name', 'version', 'author', 'description', 'api', 'uses'], ['background'])
   itemFields(manifest, 'manifest.json')
   if (manifest.id !== id) throw new Error(`manifest.json calls the mod "${manifest.id}"`)
   if (manifest.api !== MOD_API) throw new Error(`manifest.json api must be ${MOD_API}`)
   if (!Array.isArray(manifest.uses)) throw new Error('manifest.json uses must be a list')
   const unknown = manifest.uses.find((u) => !USES.includes(u))
   if (unknown !== undefined) throw new Error(`manifest.json uses "${unknown}", which isn't one of: ${USES.join(', ')}`)
+  // Kept in step with ExtensionManifest.background in Kothar's packages/extension-api/index.ts.
+  if (manifest.background !== undefined && typeof manifest.background !== 'boolean') throw new Error('manifest.json background must be true or false')
 }
 
 async function github(path) {
