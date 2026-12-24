@@ -1,0 +1,10 @@
+{
+  "id": "sample-weather",
+  "name": "Sample Weather",
+  "version": "1.2.0",
+  "author": "Sample",
+  "description": "A sample server that runs on your Mac and asks for an API key.",
+  "server": { "command": "npx", "args": ["-y", "sample-weather-mcp"] },
+  "signIn": { "kind": "apiKey", "label": "API key", "env": "SAMPLE_WEATHER_KEY", "help": "Make one at weather.example/keys." },
+  "docs": "https://example.com/sample-weather"
+}

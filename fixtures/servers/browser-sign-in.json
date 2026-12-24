@@ -1,0 +1,9 @@
+{
+  "id": "sample-tickets",
+  "name": "Sample Tickets",
+  "version": "2.0.1",
+  "author": "Sample",
+  "description": "A sample server on the internet that you sign in to in your browser.",
+  "server": { "url": "https://mcp.tickets.example/mcp" },
+  "signIn": { "kind": "oauth" }
+}

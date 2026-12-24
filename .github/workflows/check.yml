@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # The check's own tests: sample server files in fixtures/servers/ against a fake GitHub.
+      - run: node --test scripts/*.test.mjs
       - run: node scripts/check.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
