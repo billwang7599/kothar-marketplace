@@ -48,7 +48,8 @@ export function checkEntry(entry, i) {
   // A tool (an MCP server) may spell out its server here; without one, its repo's latest release carries a server.json.
   onlyKeys(entry, what, ['id', 'kind', 'name', 'author', 'description', 'repo'], isRecord(entry) && entry.kind === 'tool' ? ['server'] : [])
   if (!ID.test(entry.id ?? '')) throw new Error(`${what} id must be lowercase letters, digits and dashes`)
-  if (entry.kind !== 'theme' && entry.kind !== 'mod' && entry.kind !== 'tool') throw new Error(`"${entry.id}" kind must be "theme", "mod" or "tool"`)
+  // "extension" is what the publishing guide tells authors to write; "mod" is the older name, which Kothar still reads.
+  if (!['theme', 'extension', 'mod', 'tool'].includes(entry.kind)) throw new Error(`"${entry.id}" kind must be "theme", "extension" or "tool"`)
   if (entry.server !== undefined && !isRecord(entry.server)) throw new Error(`"${entry.id}" server must be an object`)
   text(entry.name, `"${entry.id}" name`, 40)
   text(entry.author, `"${entry.id}" author`, 60)
