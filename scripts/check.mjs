@@ -13,7 +13,7 @@ const VERSION = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/
 const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/
 const TOKENS = ['bg', 'panel', 'raised', 'hover', 'border', 'text', 'muted', 'faint', 'accent', 'on-accent', 'green', 'amber', 'red']
 // What a mod may say it uses. Kept in step with EXTENSION_USES in Kothar's packages/core/src/shared.ts.
-const USES = ['run', 'network', 'files', 'setup', 'mcpServers', 'permissions', 'sendMessages', 'accounts', 'models', 'memory', 'chatFiles', 'readChats', 'transforms', 'instructions', 'tools', 'events', 'chats', 'panels', 'commands', 'settings']
+const USES = ['run', 'network', 'files', 'setup', 'mcpServers', 'permissions', 'sendMessages', 'accounts', 'models', 'memory', 'chatFiles', 'readChats', 'transforms', 'instructions', 'tools', 'events', 'chats', 'panels', 'commands', 'settings', 'browser', 'reviewSubagents']
 const MOD_API = 1
 const MAX_THEME_BYTES = 64 * 1024
 const MAX_MANIFEST_BYTES = 64 * 1024
@@ -48,7 +48,8 @@ export function checkEntry(entry, i) {
   // A tool (an MCP server) may spell out its server here; without one, its repo's latest release carries a server.json.
   onlyKeys(entry, what, ['id', 'kind', 'name', 'author', 'description', 'repo'], isRecord(entry) && entry.kind === 'tool' ? ['server'] : [])
   if (!ID.test(entry.id ?? '')) throw new Error(`${what} id must be lowercase letters, digits and dashes`)
-  if (entry.kind !== 'theme' && entry.kind !== 'mod' && entry.kind !== 'tool') throw new Error(`"${entry.id}" kind must be "theme", "mod" or "tool"`)
+  // "extension" is what the publishing guide tells authors to write; "mod" is the older name, which Kothar still reads.
+  if (!['theme', 'extension', 'mod', 'tool'].includes(entry.kind)) throw new Error(`"${entry.id}" kind must be "theme", "extension" or "tool"`)
   if (entry.server !== undefined && !isRecord(entry.server)) throw new Error(`"${entry.id}" server must be an object`)
   text(entry.name, `"${entry.id}" name`, 40)
   text(entry.author, `"${entry.id}" author`, 60)

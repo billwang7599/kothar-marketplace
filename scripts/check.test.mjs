@@ -151,12 +151,14 @@ describe('catalog check', () => {
       light: Object.fromEntries(['bg', 'panel', 'raised', 'hover', 'border', 'text', 'muted', 'faint', 'accent', 'on-accent', 'green', 'amber', 'red'].map((t) => [t, '#ffffff'])),
     })
     const manifest = JSON.stringify({ id: 'sample-mod', name: 'Sample', version: '1.0.0', author: 'Sample', description: 'A mod.', api: 1, uses: ['panels'] })
-    const { ok, failed } = await run([entry('sample-theme', 'theme', 'sample/themes'), entry('sample-mod', 'mod', 'sample/mod')], {
+    const extension = JSON.stringify({ id: 'sample-extension', name: 'Sample', version: '1.0.0', author: 'Sample', description: 'An extension.', api: 1, uses: ['panels'] })
+    const { ok, failed } = await run([entry('sample-theme', 'theme', 'sample/themes'), entry('sample-mod', 'mod', 'sample/mod'), entry('sample-extension', 'extension', 'sample/extension')], {
       'sample/themes': { assets: { 'sample-theme.json': theme } },
       'sample/mod': { assets: { 'manifest.json': manifest, 'main.mjs': 'export default {}' } },
+      'sample/extension': { assets: { 'manifest.json': extension, 'main.mjs': 'export default {}' } },
     })
     assert.deepEqual(failed, [])
-    assert.equal(ok.length, 2)
+    assert.equal(ok.length, 3)
   })
 })
 
@@ -167,13 +169,25 @@ describe('catalog entry', () => {
     assert.doesNotThrow(() => checkEntry(entry('t', 'tool', 'a/b'), 0))
   })
 
+  test('an extension may say "extension", as the publishing guide writes it, or the older "mod"', () => {
+    assert.doesNotThrow(() => checkEntry(entry('e', 'extension', 'a/b'), 0))
+    assert.doesNotThrow(() => checkEntry(entry('m', 'mod', 'a/b'), 0))
+    assert.throws(() => checkEntry(entry('e', 'extension', 'a/b', { server: {} }), 0), /unknown field "server"/)
+  })
+
   test('other kinds are still refused', () => {
-    assert.throws(() => checkEntry(entry('s', 'skill', 'a/b'), 0), /kind must be "theme", "mod" or "tool"/)
+    assert.throws(() => checkEntry(entry('s', 'skill', 'a/b'), 0), /kind must be "theme", "extension" or "tool"/)
+    assert.throws(() => checkEntry(entry('x', 'extensions', 'a/b'), 0), /kind must be/)
   })
 })
 
 describe('manifest uses', () => {
   const manifest = (uses) => ({ id: 'sample-mod', name: 'Sample', version: '1.0.0', author: 'Sample', description: 'A mod.', api: 1, uses })
+
+  test('accepts browser and reviewSubagents, the uses Kothar 0.6 adds', () => {
+    assert.doesNotThrow(() => checkManifest(manifest(['browser', 'tools']), 'sample-mod'))
+    assert.doesNotThrow(() => checkManifest(manifest(['reviewSubagents']), 'sample-mod'))
+  })
 
   test('accepts chatFiles, files kept with each chat (Kothar 0.5.1)', () => {
     assert.doesNotThrow(() => checkManifest(manifest(['chatFiles', 'tools']), 'sample-mod'))

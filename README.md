@@ -30,7 +30,7 @@ release the author publishes reaches users as an **Update** on the Marketplace p
 | Field | Rule |
 |---|---|
 | `id` | Lowercase letters, digits and dashes, unique in the catalog. Must match the id in the release. |
-| `kind` | `theme`, `mod` for an extension, or `tool` for an MCP server. The value stays `mod` from when Kothar called extensions mods. |
+| `kind` | `theme`, `extension`, or `tool` for an MCP server. Older entries say `mod`, from when Kothar called extensions mods; both work. |
 | `name` | Up to 40 characters. |
 | `author` | Up to 60 characters. |
 | `description` | One line, up to 200 characters. |
