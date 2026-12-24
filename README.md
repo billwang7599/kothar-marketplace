@@ -48,7 +48,7 @@ sign in. No code. See [Sharing an MCP server](https://github.com/billwang7599/ko
 [Submit an MCP server](#submit-an-mcp-server) below.
 
 **An extension:** two assets, `manifest.json` and `main.mjs`. One extension per repo. Start from the template
-[kothar-sample-mod](https://github.com/billwang7599/kothar-sample-mod), which builds and releases both for you.
+[kothar-sample-extension](https://github.com/billwang7599/kothar-sample-extension), which builds and releases both for you.
 
 `manifest.json`:
 
