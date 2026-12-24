@@ -184,6 +184,11 @@ describe('catalog entry', () => {
 describe('manifest uses', () => {
   const manifest = (uses) => ({ id: 'sample-mod', name: 'Sample', version: '1.0.0', author: 'Sample', description: 'A mod.', api: 1, uses })
 
+  test('accepts browser and reviewSubagents, the uses Kothar 0.6 adds', () => {
+    assert.doesNotThrow(() => checkManifest(manifest(['browser', 'tools']), 'sample-mod'))
+    assert.doesNotThrow(() => checkManifest(manifest(['reviewSubagents']), 'sample-mod'))
+  })
+
   test('accepts chatFiles, files kept with each chat (Kothar 0.5.1)', () => {
     assert.doesNotThrow(() => checkManifest(manifest(['chatFiles', 'tools']), 'sample-mod'))
   })
