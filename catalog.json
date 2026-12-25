@@ -90,6 +90,14 @@
       "repo": "billwang7599/kothar-themes"
     },
     {
+      "id": "link-reader",
+      "kind": "mod",
+      "name": "Link Reader",
+      "author": "Kothar",
+      "description": "Gives agents one tool to read a link: web pages, videos, social posts, and listings on Facebook Marketplace, Karrot, Kijiji and eBay. Sign-in pages are read through Browser.",
+      "repo": "billwang7599/kothar-link-reader"
+    },
+    {
       "id": "nord",
       "kind": "theme",
       "name": "Nord",
