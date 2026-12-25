@@ -15,9 +15,9 @@ const TOKENS = ['bg', 'panel', 'raised', 'hover', 'border', 'text', 'muted', 'fa
 // What a mod may say it uses. Kept in step with EXTENSION_USES in Kothar's packages/core/src/shared.ts.
 const USES = ['run', 'network', 'files', 'setup', 'mcpServers', 'permissions', 'sendMessages', 'accounts', 'models', 'memory', 'chatFiles', 'readChats', 'transforms', 'instructions', 'tools', 'events', 'chats', 'panels', 'commands', 'settings', 'browser', 'reviewSubagents']
 const MOD_API = 1
-const MAX_THEME_BYTES = 64 * 1024
-const MAX_MANIFEST_BYTES = 64 * 1024
-const MAX_MOD_BYTES = 5 * 1024 * 1024
+export const MAX_THEME_BYTES = 64 * 1024
+export const MAX_MANIFEST_BYTES = 64 * 1024
+export const MAX_MOD_BYTES = 5 * 1024 * 1024
 
 const isRecord = (v) => typeof v === 'object' && v !== null && !Array.isArray(v)
 
@@ -84,7 +84,7 @@ export function checkManifest(manifest, id) {
   if (manifest.background !== undefined && typeof manifest.background !== 'boolean') throw new Error('manifest.json background must be true or false')
 }
 
-async function github(path) {
+export async function github(path) {
   const headers = { accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' }
   if (token) headers.authorization = `Bearer ${token}`
   const response = await fetch(`https://api.github.com${path}`, { headers, signal: AbortSignal.timeout(15_000) })
@@ -93,7 +93,7 @@ async function github(path) {
   return response.json()
 }
 
-async function asset(release, name, max) {
+export async function asset(release, name, max) {
   const found = release.assets.find((a) => a.name === name)
   if (!found) throw new Error(`its latest release (${release.tag_name}) has no asset "${name}"`)
   if (found.size > max) throw new Error(`${name} is over ${max} bytes`)
@@ -105,7 +105,7 @@ async function asset(release, name, max) {
   return Buffer.from(await response.arrayBuffer())
 }
 
-function parsed(bytes, name) {
+export function parsed(bytes, name) {
   try {
     return JSON.parse(bytes.toString('utf8'))
   } catch {
