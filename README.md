@@ -36,6 +36,23 @@ release the author publishes reaches users as an **Update** on the Marketplace p
 | `description` | One line, up to 200 characters. |
 | `repo` | `owner/name` of a public GitHub repo with at least one published (not draft, not pre-) release. |
 
+## The prebuilt file
+
+Kothar doesn't look each repo's release up itself. The **Marketplace file** workflow does it (`scripts/build-file.mjs`)
+twice an hour, and whenever `catalog.json` changes, and keeps the result on the `marketplace-file` branch, which
+`kothar.sh/marketplace.json` serves. It holds each entry with its latest release's tag, notes, `manifest.json` (or theme
+or `server.json`), file sizes and sha256. The files themselves still come from the author's repo, and Kothar refuses one
+that doesn't match its sha256.
+
+- **A new release** shows up at the next run, plus up to about ten minutes of caching. GitHub often starts scheduled runs
+  late. To list one now, run `gh workflow run marketplace-file.yml`.
+- **A repo that's gone, unreachable or whose new release is broken** keeps its last good release. The run's log says
+  `KEPT`, and why.
+- **An asset replaced under the same tag** is refused by Kothar until the next run. Publish a new version instead.
+- **If the file is over a day old**, Kothar reads `catalog.json` and asks GitHub itself, as versions before it do.
+  GitHub turns schedules off after 60 days without activity in a repo; `gh workflow enable marketplace-file.yml` turns
+  it back on.
+
 ## What a release must carry
 
 **A theme:** an asset named `<id>.json`, the theme file itself. One release may carry many themes, as
@@ -165,7 +182,8 @@ it.
 ```sh
 node scripts/check.mjs            # everything, including each repo's latest release
 node scripts/check.mjs --offline  # the catalog's shape only
-node --test scripts/*.test.mjs    # the check's own tests, with the sample server files in fixtures/servers/
+node --test scripts/*.test.mjs    # the scripts' own tests, with the sample server files in fixtures/servers/
+node scripts/build-file.mjs /tmp/marketplace.json   # the prebuilt file, written there and published nowhere
 ```
 
 `scripts/server-file.mjs` mirrors Kothar's own `server.json` check (`packages/core/src/server-file.ts`); change them

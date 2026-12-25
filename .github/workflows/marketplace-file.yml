@@ -1,0 +1,76 @@
+# Keeps the Marketplace's prebuilt file (scripts/build-file.mjs) up to date on the marketplace-file branch, which only
+# ever holds that one file in one commit. kothar.sh/marketplace.json serves it to Kothar.
+#
+# After publishing a release, run this by hand to list it sooner: gh workflow run marketplace-file.yml
+name: Marketplace file
+on:
+  # GitHub starts scheduled runs late, or skips some, when it's busy; Kothar trusts the file for a day. GitHub also turns
+  # schedules off in a public repo after 60 days without activity: Kothar then asks GitHub itself, and
+  # gh workflow enable marketplace-file.yml turns this back on.
+  schedule:
+    - cron: '7,37 * * * *'
+  push:
+    branches: [main]
+    paths: [catalog.json, 'scripts/**', .github/workflows/marketplace-file.yml]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: marketplace-file
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The file as it is, for entries whose repo doesn't answer. No branch yet is fine; not being able to tell isn't.
+      - run: |
+          code=0
+          git ls-remote --exit-code --heads origin marketplace-file > /dev/null || code=$?
+          if [ "$code" = 0 ]; then
+            git fetch --depth 1 origin marketplace-file
+            git show FETCH_HEAD:marketplace.json > "$RUNNER_TEMP/previous.json"
+          elif [ "$code" != 2 ]; then
+            exit "$code"
+          fi
+      - run: |
+          mkdir "$RUNNER_TEMP/out"
+          previous="$RUNNER_TEMP/previous.json"
+          [ -f "$previous" ] || previous=
+          node scripts/build-file.mjs "$RUNNER_TEMP/out/marketplace.json" ${previous:+"$previous"}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marketplace-file
+          path: ${{ runner.temp }}/out/marketplace.json
+          retention-days: 1
+  # Apart from the build, so what reads other people's releases can't write to this repo.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: marketplace-file
+      # One commit with no history, replaced each time, so the repo doesn't grow by a commit every half hour.
+      - run: |
+          git init -q -b marketplace-file
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add marketplace.json
+          git commit -q -m 'Marketplace file'
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            push -q --force "https://github.com/$GITHUB_REPOSITORY.git" marketplace-file
+        env:
+          TOKEN: ${{ github.token }}
