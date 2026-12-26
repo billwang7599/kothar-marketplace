@@ -1,6 +1,6 @@
 # Kothar marketplace
 
-The catalog behind Kothar's **Marketplace** (**Browse…** in **Settings → Community hub** or **Settings → Appearance**) in
+The catalog behind Kothar's **Marketplace** (**Browse…** in **Settings → Marketplace** or **Settings → Appearance**) in
 [Kothar](https://github.com/billwang7599/kothar). It holds pointers only: each entry names a GitHub repo, and everything Kothar installs comes from that repo's latest release. Authors own
 their work in their own repos; nothing is ever copied here.
 
@@ -106,7 +106,9 @@ sign in. No code. See [Sharing an MCP server](https://github.com/billwang7599/ko
   | `files` | Reads or writes your files | `node:fs` outside `host.storage`, and `host.home` |
   | `models` | Makes model calls on your accounts | `host.complete` |
   | `memory` | Decides what agents remember of each chat | `memory`, `host.globalInstructions` (and, for extensions written before `chatFiles`, `host.chatStorage` and `host.everyChatStorage`) |
-| `chatFiles` | Keeps files with each chat | `host.chatStorage`, `host.everyChatStorage` (Kothar 0.5.1 and later) |
+  | `chatFiles` | Keeps files with each chat | `host.chatStorage`, `host.everyChatStorage` (Kothar 0.6.0 and later) |
+  | `browser` | Reads and acts on pages in your signed-in Chrome | `host.callTool` on Browser's tools, with `tools` too (Kothar 0.6.0 and later) |
+  | `reviewSubagents` | Merges or discards subagents' changes for you | `host.reviewSubagent` (Kothar 0.6.0 and later) |
 
   `host.note`, `host.storage` and `host.refresh` need nothing listed.
 
@@ -120,8 +122,8 @@ sign in. No code. See [Sharing an MCP server](https://github.com/billwang7599/ko
 
 ## Submit a theme or extension
 
-1. Publish a release in your own repo that carries the assets above. Check it installs: in Kothar, **Settings →
-   Community hub → Browse… → Install from folder…** installs a folder on your computer as "local", without publishing anything.
+1. Publish a release in your own repo that carries the assets above. Check it installs: in the Marketplace in Kothar,
+   **⋯ → Install from folder…** installs a folder on your computer as "local", without publishing anything.
 2. Open a PR here that adds one entry to `catalog.json`. Keep entries sorted by `name`.
 3. The **Check** workflow validates the entry, that the repo exists, and that its latest release carries valid assets.
 4. A maintainer reviews it. For an extension that means reading its source and checking that `uses` is honest.
@@ -171,8 +173,8 @@ it still passes; Kothar shows it once, as its own, marked **Included**.
   or reach the network with Node's own APIs. Review covers the first release only. Kothar never updates an extension by
   itself: you press **Update**,
   and an update that lists more in `uses` than the version you have is turned off until you turn it on again.
-- Community extensions are off when installed. Turn on **Community extensions** in **Settings → Community hub**, then
-  turn each one on yourself there.
+- **Nothing runs until you agree.** **Install** shows what an extension asks for, and confirming installs it and turns it
+  on, with **Community extensions** if that was off. It starts when Kothar restarts. Turn it off again in **Settings → Marketplace**.
 
 Report a harmful theme or extension by opening an issue here. Removing its entry stops new installs; tell users to uninstall
 it.
