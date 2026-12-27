@@ -6,7 +6,7 @@
       "kind": "mod",
       "name": "Account switching",
       "author": "Kothar",
-      "description": "At a usage limit, a turn carries on on the engine’s next saved account, then on the next model in the chat’s list that runs on another engine. Off by default.",
+      "description": "At a usage limit, a turn carries on on the engine’s next saved account, then on the next model in the chat’s list that runs on another engine. Turning it on is all it takes.",
       "repo": "billwang7599/kothar-account-rotation"
     },
     {
@@ -94,7 +94,7 @@
       "kind": "mod",
       "name": "Link Reader",
       "author": "Kothar",
-      "description": "Gives agents one tool to read a link: web pages, videos, social posts, and listings on Facebook Marketplace, Karrot, Kijiji and eBay. Sign-in pages are read through Browser.",
+      "description": "Gives agents one tool to read a link: web pages, video and social posts, and Facebook Marketplace, Karrot, Kijiji and eBay listings. Pages that need a sign-in are read in your Chrome via Browser.",
       "repo": "billwang7599/kothar-link-reader"
     },
     {
