@@ -6,7 +6,7 @@
       "kind": "mod",
       "name": "Account switching",
       "author": "Kothar",
-      "description": "At a usage limit, a turn carries on on the engine’s next saved account, then on the next model in the chat’s list that runs on another engine. Turning it on is all it takes.",
+      "description": "At a usage limit, a turn moves to the engine’s next saved account, then to the next model in the chat’s list that runs on another engine. Turning it on is all it takes.",
       "repo": "billwang7599/kothar-account-rotation"
     },
     {
@@ -78,7 +78,7 @@
       "kind": "mod",
       "name": "Inspector",
       "author": "Kothar",
-      "description": "Shows what Kothar sends the engine each turn, folded under your message, and lists what Kothar and extensions did on their own: model calls, permission answers, retries and more.",
+      "description": "Shows what Kothar sends the engine each turn, folded under your message. Its log of model calls, permission answers and retries starts hidden: press ⌘P and pick Show Inspector.",
       "repo": "billwang7599/kothar-inspector"
     },
     {
